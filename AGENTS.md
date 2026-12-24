@@ -18,3 +18,7 @@ Plugin PHP classes live under `wordpress-plugin/src/` in the `Chronicler\` PSR-4
 # Admin bundle
 
 The wp-admin session editor's source lives in `components/admin/` (React) plus the shared transform layer in `lib/transform/`. `npm run build:admin` bundles it with esbuild into `wordpress-plugin/admin/dist/` (gitignored — a fresh checkout has no bundle until you build). `npm run build:plugin` runs it automatically, so built zips always ship a fresh bundle. The build asserts two invariants and fails on either: no `next/*` or `app/` module may appear in the JS module graph, and every CSS selector must be scoped under `#chronicler-admin-root` so nothing bleeds into wp-admin chrome.
+
+# Conventions
+
+Read the Conventions section of [CONTRIBUTING.md](CONTRIBUTING.md) before you change admin screen text, sheet expressions, Slack mention rendering, or React state.
